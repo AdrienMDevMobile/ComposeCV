@@ -2,8 +2,10 @@ package com.adrienmandroid.composecv.feature.other.ui.elements
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +26,8 @@ fun HobbyCardView(hobby: HobbyUiState) {
     Column(
         modifier = Modifier
             .semantics(mergeDescendants = true) {}
-            .size(width = hobby_width, height = 250.dp)
+            .width(hobby_width)
+            .heightIn(min = 250.dp)
             .padding(horizontal = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

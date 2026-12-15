@@ -10,6 +10,7 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -37,7 +38,7 @@ fun QuoteCardDraw(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(200.dp * LocalDensity.current.fontScale)
             .clip(RoundedCornerShape(25.dp))
             .padding(10.dp),
         backgroundColor = MaterialTheme.colors.quoteBackground,

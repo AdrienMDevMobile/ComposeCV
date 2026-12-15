@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,7 +50,7 @@ fun StudyCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(150.dp)
+            .heightIn(min = 150.dp)
             .clip(RoundedCornerShape(25.dp))
             .padding(10.dp, 10.dp),
         elevation = 5.dp,
@@ -78,10 +79,10 @@ fun StudyContent(
         contentDescription = null,
         modifier = Modifier.fillMaxSize(),
         success = { successState ->
-            StudyBackgroundPicture(successState.painter)
+            StudyBackgroundPicture(successState.painter, Modifier.matchParentSize())
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .padding(horizontal = 10.dp, vertical = 15.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -151,10 +152,11 @@ fun StudyText(
 
 @Composable
 fun StudyBackgroundPicture(
-    painter: Painter
+    painter: Painter,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd
+        modifier = modifier, contentAlignment = Alignment.CenterEnd
     ) {
         Image(
             modifier = Modifier
@@ -175,7 +177,7 @@ fun StudyForegroundPicture(
         painter = painter,
         contentDescription = null,
         modifier = Modifier
-            .fillMaxHeight()
+            .heightIn(max = 120.dp)
             .fillMaxWidth(0.25f),
         contentScale = ContentScale.Fit,
         colorFilter = colorFilter,
