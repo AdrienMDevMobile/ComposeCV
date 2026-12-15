@@ -26,28 +26,14 @@ import com.adrienmandroid.composecv.core.ui.theme.ComposeCVTheme
 import kotlinx.coroutines.launch
 
 @Composable
-fun BoxScope.CarouselAccessibilityArrows(pagerState: PagerState){
+fun BoxScope.CarouselArrows(pagerState: PagerState) {
     val coroutineScope = rememberCoroutineScope()
+    val onClick: (Boolean) -> Unit = { forward ->
+        coroutineScope.launch {
+            pagerState.scrollToPage(pagerState.currentPage + if (forward) 1 else -1)
+        }
+    }
 
-    CarouselArrows(
-        pagerState,
-        onClick = { forward ->
-            coroutineScope.launch {
-                if (forward) {
-                    pagerState.scrollToPage(pagerState.currentPage + 1)
-                } else {
-                    pagerState.scrollToPage(pagerState.currentPage - 1)
-                }
-            }
-
-        })
-}
-
-@Composable
-private fun BoxScope.CarouselArrows(
-    pagerState: PagerState,
-    onClick: (Boolean) -> Unit,
-) {
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -109,7 +95,7 @@ fun PreviewCarrouselArrowsStartElement() {
             .height(200.dp)
             .fillMaxWidth()) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState, {})
+            CarouselArrows(pagerState)
         }
     }
 }
@@ -122,7 +108,7 @@ fun PreviewCarrousselArrowsMiddleElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState, {})
+            CarouselArrows(pagerState)
         }
     }
 }
@@ -135,7 +121,7 @@ fun PreviewCarrousselArrowsLastElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState, {})
+            CarouselArrows(pagerState)
         }
     }
 }
@@ -148,7 +134,7 @@ fun PreviewCarrousselArrowsOneElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState, {})
+            CarouselArrows(pagerState)
         }
     }
 }

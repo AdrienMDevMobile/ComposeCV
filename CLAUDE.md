@@ -60,6 +60,10 @@ Module build files are thin because shared Gradle configuration lives in the inc
 
 Dependency versions and library coordinates are centralized in `gradle/libs.versions.toml` (version catalog) — add new libraries there rather than hardcoding versions in module `build.gradle.kts` files.
 
+### Testing
+
+Instrumented tests swap real repositories for fakes with Hilt `@TestInstallIn(replaces = [<Feature>DomainModule::class])` (see `app/src/androidTest/.../di/` and `.../fake/`). Feature `ui` modules test their screens in isolation using their own fake repository plus a test activity (e.g. `feature/skills/ui/src/androidTest/.../di/`). JVM unit tests currently live only in `app/src/test` (date conversion/difference logic).
+
 ### Notable libraries
 
-Jetpack Compose (BOM-managed), Coil 3 for image loading, Retrofit + kotlinx.serialization for networking, Room for local persistence, Hilt for DI, Accompanist Pager for carousels. Moshi and product flavors are present in history/comments but are considered obsolete (see commented-out code/dependencies) — don't reintroduce them without checking why they were removed.
+Jetpack Compose (BOM-managed), Coil 3 for image loading, Retrofit + kotlinx.serialization for networking, Room for local persistence, Hilt for DI. Carousels use Compose Foundation's `HorizontalPager` (not Accompanist); the only Accompanist artifact is FlowLayout (`ca.gosyer` fork), which `convention-compose-library` adds to every Compose module automatically. Moshi and product flavors are present in history/comments but are considered obsolete (see commented-out code/dependencies) — don't reintroduce them without checking why they were removed.

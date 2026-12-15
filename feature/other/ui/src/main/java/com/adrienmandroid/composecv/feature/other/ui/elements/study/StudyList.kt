@@ -5,8 +5,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.adrienmandroid.composecv.core.ui.carousel.CarouselAccessibilityArrows
-import com.adrienmandroid.composecv.core.ui.rememberIsAccessibilityEnabled
+import com.adrienmandroid.composecv.core.ui.carousel.CarouselArrows
 import com.adrienmandroid.composecv.core.ui.theme.ComposeCVTheme
 import com.adrienmandroid.composecv.feature.other.ui.preview.data.StudyPreviewParameterData
 import com.adrienmandroid.composecv.feature.other.ui.state.StudyUiState
@@ -16,15 +15,6 @@ val studyVerticalSpacing = 10.dp
 @Composable
 fun StudyList(
     studies: List<StudyUiState>,
-) {
-    val accessOn = rememberIsAccessibilityEnabled()
-    StudyList(studies, accessOn, 0)
-}
-
-@Composable
-private fun StudyList(
-    studies: List<StudyUiState>,
-    accessOn: Boolean,
     initialPage: Int = 0,
 ) {
     val pagerState = rememberPagerState(initialPage = initialPage) {
@@ -35,27 +25,24 @@ private fun StudyList(
             studies,
             pagerState
         )
-
-        if (accessOn) {
-            CarouselAccessibilityArrows(pagerState)
-        }
+        CarouselArrows(pagerState)
     }
 }
 
 @Composable
 @PreviewLightDark
-fun PreviewStudyListNoAccessibility() {
+fun PreviewStudyList() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {
-        StudyList(studies = studies.studies, false)
+        StudyList(studies = studies.studies)
     }
 }
 
 @Composable
 @PreviewLightDark
-fun PreviewStudyListMiddleElementAccessibility() {
+fun PreviewStudyListMiddleElement() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {
-        StudyList(studies = studies.studies, true, initialPage = 1)
+        StudyList(studies = studies.studies, initialPage = 1)
     }
 }
