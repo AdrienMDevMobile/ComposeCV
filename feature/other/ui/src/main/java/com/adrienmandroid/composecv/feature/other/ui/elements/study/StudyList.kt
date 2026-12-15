@@ -3,6 +3,7 @@ package com.adrienmandroid.composecv.feature.other.ui.elements.study
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.adrienmandroid.composecv.feature.other.ui.R
@@ -36,6 +37,7 @@ fun StudyList(
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyList() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {
@@ -45,6 +47,7 @@ fun PreviewStudyList() {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyListMiddleElement() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -29,6 +30,7 @@ fun Version(versionName: VersionName) {
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewVersion() {
     ComposeCVTheme {
         Version("1.0.0-Test")

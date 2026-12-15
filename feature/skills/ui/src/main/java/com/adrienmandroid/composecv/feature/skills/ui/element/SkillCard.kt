@@ -17,6 +17,7 @@ import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
@@ -147,6 +148,7 @@ fun SkillText(isVisible: LiveData<Boolean>, text: String) {
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun SkillCardPreview(
     @PreviewParameter(SkillsPreviewParameterDataProvider::class) skill: SkillUiState
 ) {

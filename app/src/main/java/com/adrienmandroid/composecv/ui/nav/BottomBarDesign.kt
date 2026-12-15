@@ -50,15 +50,11 @@ fun BottomBarDesign(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
     showBackground = true,
     name = "nuit",
-    widthDp = 300,
-    heightDp = 200
 )
 @Preview(
     uiMode = Configuration.UI_MODE_NIGHT_NO,
     showBackground = true,
     name = "jour",
-    widthDp = 200,
-    heightDp = 200
 )
 @Composable
 fun BottomBarPreview() {

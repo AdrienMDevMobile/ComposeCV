@@ -19,9 +19,9 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.adrienmandroid.composecv.core.ui.theme.ComposeCVTheme
 import com.adrienmandroid.composecv.model.BottomNavElement
 import com.adrienmandroid.composecv.navigation.BottomNavGraph
-import com.adrienmandroid.composecv.core.ui.theme.ComposeCVTheme
 
 //The design of one item in the nav bar
 @Composable

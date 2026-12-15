@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.adrienmandroid.composecv.core.ui.carousel.CarouselPagerIndicator
@@ -31,6 +32,7 @@ fun StudyCarousel(
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyCarousel() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {
@@ -40,6 +42,7 @@ fun PreviewStudyCarousel() {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyCarouselOneElement() {
     val studies = StudyPreviewParameterData().studies.studies.subList(0, 1)
     ComposeCVTheme {
@@ -51,6 +54,7 @@ fun PreviewStudyCarouselOneElement() {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyCarouselMiddleElement() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {
@@ -62,6 +66,7 @@ fun PreviewStudyCarouselMiddleElement() {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewStudyCarouselLastElement() {
     val studies = StudyPreviewParameterData().studies
     ComposeCVTheme {

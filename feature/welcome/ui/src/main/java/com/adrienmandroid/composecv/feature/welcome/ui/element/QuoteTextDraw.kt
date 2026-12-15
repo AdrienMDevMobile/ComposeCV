@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -43,6 +44,7 @@ fun QuoteTextDraw(quote: String) {
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewQuoteTextDraw() {
     ComposeCVTheme {
         Box(modifier = Modifier.background(Color.Blue)) {

@@ -3,6 +3,7 @@ package com.adrienmandroid.composecv.feature.other.ui.elements.quote
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.adrienmandroid.composecv.feature.other.ui.R
@@ -31,6 +32,7 @@ fun QuoteList(
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewQuoteList() {
     val quotes = QuotePreviewParameterData.quotes
     ComposeCVTheme {
@@ -40,6 +42,7 @@ fun PreviewQuoteList() {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewQuoteListMiddleElement() {
     val quotes = QuotePreviewParameterData.quotes
     ComposeCVTheme {

@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -51,6 +52,7 @@ fun WelcomeBottomSheet(
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewBottomSheet() {
     ComposeCVTheme {
         WelcomeBottomSheet(

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
@@ -63,6 +64,7 @@ fun SkillPage(
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewSkill() {
     ComposeCVTheme {
         SkillPage(SkillsPreviewParameterData.skills)

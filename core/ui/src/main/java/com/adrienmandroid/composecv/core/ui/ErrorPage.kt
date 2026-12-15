@@ -44,6 +44,7 @@ fun ErrorPage(modifier: Modifier = Modifier) {
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
+@PreviewFontScale200
 fun PreviewErrorPage() {
     ComposeCVTheme {
         ErrorPage()

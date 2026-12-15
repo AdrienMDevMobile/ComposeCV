@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +51,7 @@ fun Keywords(vararg keywords: KeywordData) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewKeywords() {
     ComposeCVTheme {
         Keywords(

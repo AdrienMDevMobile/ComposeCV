@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -49,6 +50,7 @@ fun ExpAdditionalInfo(begin: Date, end: Date?, duration: Difference, employer: S
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewExpAdditionalInfo() {
     ComposeCVTheme {
         ExpAdditionalInfo(

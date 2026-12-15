@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +58,7 @@ fun HobbyCardView(hobby: HobbyUiState) {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewHobbyCardView() {
     ComposeCVTheme {
         HobbyCardView(

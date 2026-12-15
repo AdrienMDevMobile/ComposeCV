@@ -65,6 +65,7 @@ fun Difference.getDifferenceYearsToString(): String =
     showBackground = true,
 )
 @Composable
+@PreviewFontScale200
 fun PreviewDateManager() {
     ComposeCVTheme {
         Column {

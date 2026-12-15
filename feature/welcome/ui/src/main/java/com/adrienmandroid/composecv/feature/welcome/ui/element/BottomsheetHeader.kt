@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -55,6 +56,7 @@ fun LazyListScope.bottomsheetHeader(
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewBottomSheetHeader() {
     ComposeCVTheme {
         LazyColumn {
@@ -78,6 +80,7 @@ fun PreviewBottomSheetHeader() {
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewBottomSheetHeaderNull() {
     ComposeCVTheme {
         LazyColumn {

@@ -22,6 +22,7 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.MaterialTheme.typography
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -193,6 +194,7 @@ fun StudyForegroundPicture(
     uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 300, heightDp = 200
 )
 @Composable
+@PreviewFontScale200
 fun PreviewStudyCard() {
     ComposeCVTheme {
         StudyCard(

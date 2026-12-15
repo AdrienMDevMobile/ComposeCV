@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -48,6 +49,7 @@ fun ExperienceCard(experience: ExperienceUiState) {
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun ExperienceCardPreview(
     @PreviewParameter(ExperiencesPreviewParameterProvider::class) experience: ExperienceUiState
 ) {

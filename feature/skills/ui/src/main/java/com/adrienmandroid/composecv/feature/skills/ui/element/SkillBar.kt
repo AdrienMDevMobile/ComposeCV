@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ProgressIndicatorDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -80,18 +81,21 @@ private fun SkillLinearProgressIndicator(
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewSkillBarHigh() {
     SkillBar("100%", 1f, colorSkillHigh)
 }
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewSkillBarMid() {
     SkillBar("70%", 0.7f, colorSkillMedium)
 }
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewSkillBarLow() {
     SkillBar("10%", 0.1f, colorSkillLow)
 }

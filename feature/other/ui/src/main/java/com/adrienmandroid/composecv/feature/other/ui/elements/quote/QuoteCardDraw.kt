@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
@@ -91,6 +92,7 @@ In the app it will refresh until it fits
  */
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewQuoteCardSuccess(
     @PreviewParameter(
         QuoteIndexedPreviewParameterProvider::class,
@@ -114,6 +116,7 @@ fun PreviewQuoteCardSuccess(
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewQuoteCardError(
     @PreviewParameter(
         QuoteIndexedPreviewParameterProvider::class,

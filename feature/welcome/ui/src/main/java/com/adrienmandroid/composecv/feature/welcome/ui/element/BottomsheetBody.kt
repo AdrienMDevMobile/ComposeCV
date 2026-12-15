@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -35,6 +36,7 @@ fun LazyListScope.bottomsheetBody(
 
 @PreviewLightDark
 @Composable
+@PreviewFontScale200
 fun PreviewBottomsheetBody() {
     ComposeCVTheme {
         LazyColumn {

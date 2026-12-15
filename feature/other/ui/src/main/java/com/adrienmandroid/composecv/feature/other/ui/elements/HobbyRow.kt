@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,7 @@ fun HobbyRow(hobbies: List<HobbyUiState>) {
 
 @Composable
 @PreviewLightDark
+@PreviewFontScale200
 fun PreviewHobbyRow() {
     ComposeCVTheme {
         HobbyRow(HobbyPreviewParameterData().hobbies.hobbies)
