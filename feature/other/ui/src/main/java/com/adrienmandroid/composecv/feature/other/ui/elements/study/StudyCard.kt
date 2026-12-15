@@ -1,6 +1,7 @@
 package com.adrienmandroid.composecv.feature.other.ui.elements.study
 
 import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +56,7 @@ fun StudyCard(
             .padding(10.dp, 10.dp),
         elevation = 5.dp,
         backgroundColor = MaterialTheme.colors.background,
+        border = BorderStroke(1.dp, MaterialTheme.colors.onBackground),
     ) {
         StudyContent(study)
     }

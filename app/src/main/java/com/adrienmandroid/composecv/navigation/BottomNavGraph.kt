@@ -16,22 +16,22 @@ import com.adrienmandroid.composecv.model.BottomNavElement
 object BottomNavGraph {
 
     val WelcomeBottomNav = BottomNavElement(
-        "welcome", null,
+        "welcome", R.string.tab_welcome,
         R.drawable.ic_tab_home,
         R.drawable.ic_tab_home_unselected
     )
     val ExpBottomNav = BottomNavElement(
-        "experience", "EXP.",
+        "experience", R.string.tab_experience,
         R.drawable.ic_tab_experience,
         R.drawable.ic_tab_experience_unselected
     )
     val SkillBottomNav = BottomNavElement(
-        "skill", "Skill",
+        "skill", R.string.tab_skills,
         R.drawable.ic_tab_skill,
         R.drawable.ic_tab_skill_unselected
     )
     val OtherBottomNav = BottomNavElement(
-        "other", "other",
+        "other", R.string.tab_other,
         R.drawable.ic_tab_other,
         R.drawable.ic_tab_other_unselected
     )

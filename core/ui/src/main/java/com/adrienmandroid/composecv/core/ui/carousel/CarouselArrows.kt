@@ -18,6 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -26,7 +29,7 @@ import com.adrienmandroid.composecv.core.ui.theme.ComposeCVTheme
 import kotlinx.coroutines.launch
 
 @Composable
-fun BoxScope.CarouselArrows(pagerState: PagerState) {
+fun BoxScope.CarouselArrows(pagerState: PagerState, containerName: String) {
     val coroutineScope = rememberCoroutineScope()
     val onClick: (Boolean) -> Unit = { forward ->
         coroutineScope.launch {
@@ -40,13 +43,13 @@ fun BoxScope.CarouselArrows(pagerState: PagerState) {
         modifier = Modifier.matchParentSize()
     ) {
         if (pagerState.canScrollBackward) {
-            CarrousselArrows(forward = false, onClick)
+            CarrousselArrows(forward = false, containerName, onClick)
         } else {
             PlaceHolderForSpacer()
         }
 
         if (pagerState.canScrollForward) {
-            CarrousselArrows(forward = true, onClick)
+            CarrousselArrows(forward = true, containerName, onClick)
         } else {
             PlaceHolderForSpacer()
         }
@@ -56,6 +59,7 @@ fun BoxScope.CarouselArrows(pagerState: PagerState) {
 @Composable
 fun CarrousselArrows(
     forward: Boolean,
+    containerName: String,
     onClick: (Boolean) -> Unit
 ) {
     Button(
@@ -65,6 +69,8 @@ fun CarrousselArrows(
         modifier = Modifier
             .size(50.dp)
             .clip(CircleShape)
+            // TalkBack: back arrow, then carousel content (index 0), then forward arrow. Parent Box must be a traversal group.
+            .semantics { traversalIndex = if (forward) 1f else -1f }
     ) {
         Icon(
             painter = painterResource(
@@ -72,7 +78,10 @@ fun CarrousselArrows(
                     R.drawable.chevron_forward
                 else R.drawable.chevron_backward
             ),
-            contentDescription = "Next",
+            contentDescription = stringResource(
+                if (forward) R.string.carousel_next else R.string.carousel_previous,
+                containerName
+            ),
             modifier = Modifier.size(24.dp)
         )
     }
@@ -95,7 +104,7 @@ fun PreviewCarrouselArrowsStartElement() {
             .height(200.dp)
             .fillMaxWidth()) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState)
+            CarouselArrows(pagerState, "Preview")
         }
     }
 }
@@ -108,7 +117,7 @@ fun PreviewCarrousselArrowsMiddleElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState)
+            CarouselArrows(pagerState, "Preview")
         }
     }
 }
@@ -121,7 +130,7 @@ fun PreviewCarrousselArrowsLastElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState)
+            CarouselArrows(pagerState, "Preview")
         }
     }
 }
@@ -134,7 +143,7 @@ fun PreviewCarrousselArrowsOneElement() {
     ComposeCVTheme {
         Box(modifier = Modifier.height(200.dp)) {
             HorizontalPager(state = pagerState) { }
-            CarouselArrows(pagerState)
+            CarouselArrows(pagerState, "Preview")
         }
     }
 }

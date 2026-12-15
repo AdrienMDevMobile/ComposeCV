@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">ComposeCV</string>
+    <string name="tab_welcome">Accueil</string>
+    <string name="tab_experience">Expériences</string>
+    <string name="tab_skills">Compétences</string>
+    <string name="tab_other">Autres</string>
 </resources>

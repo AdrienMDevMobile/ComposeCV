@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
@@ -35,7 +36,8 @@ fun BottomBarDesign(
                     .height(1.dp)
 
             ) {}
-            Row {
+            // selectableGroup: BottomNavigation's own group doesn't see the items through this wrapper
+            Row(modifier = Modifier.selectableGroup()) {
                 for (element in elements) {
                     BottomBarItemDesign(element, currentDestination, navController)
                 }
