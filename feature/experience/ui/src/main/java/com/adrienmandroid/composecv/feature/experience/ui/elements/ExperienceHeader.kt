@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -29,7 +30,8 @@ import com.adrienmandroid.composecv.core.ui.theme.colorLighterGreen
 import com.adrienmandroid.composecv.core.ui.theme.onSurfaceTitle
 
 @Composable
-fun ExperienceHeader(logoUrl: String, name: String, headerColor: Color) {
+fun ExperienceHeader(logoUrl: String, name: String, headerColor: Color, headerContentColor: Color) {
+    val contentColor = headerContentColor.takeOrElse { MaterialTheme.colors.onSurfaceTitle }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -43,7 +45,7 @@ fun ExperienceHeader(logoUrl: String, name: String, headerColor: Color) {
                 modifier = Modifier
                     .size(50.dp)
                     .padding(expHorizontalSpacing, 0.dp),
-                colorFilter = ColorFilter.tint(MaterialTheme.colors.onSurfaceTitle),
+                colorFilter = ColorFilter.tint(contentColor),
                 contentScale = ContentScale.Fit
             )
             Spacer(modifier = Modifier.width(expHorizontalSpacing))
@@ -52,7 +54,7 @@ fun ExperienceHeader(logoUrl: String, name: String, headerColor: Color) {
                 text = name,
                 style = MaterialTheme.typography.h5,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colors.onSurfaceTitle,
+                color = contentColor,
                 textAlign = TextAlign.Center
             )
         }
@@ -70,12 +72,14 @@ fun PreviewExperienceHeader() {
             ExperienceHeader(
                 logoUrl = "",
                 name = "Name experience header 1",
-                colorDarkerGreen
+                colorDarkerGreen,
+                Color.Unspecified
             )
             ExperienceHeader(
                 logoUrl = "",
                 name = "Name experience header 2",
-                colorLighterGreen
+                colorLighterGreen,
+                Color.Black
             )
         }
 

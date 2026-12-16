@@ -34,7 +34,12 @@ fun ExperienceCard(experience: ExperienceUiState) {
     )
     {
         Column(modifier = Modifier.fillMaxWidth()) {
-            ExperienceHeader(experience.logoUrl, experience.name, experience.headerColor)
+            ExperienceHeader(
+                experience.logoUrl,
+                experience.name,
+                experience.headerColor,
+                experience.headerContentColor
+            )
             ExpAdditionalInfo(
                 begin = experience.dateBegin,
                 end = experience.dateEnd,

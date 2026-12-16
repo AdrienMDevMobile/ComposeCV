@@ -1,5 +1,6 @@
 package com.adrienmandroid.composecv.feature.experience.ui.state
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.adrienmandroid.composecv.core.ui.getDifferenceInts
 import com.adrienmandroid.composecv.core.ui.theme.colorDarkerGreen
@@ -18,6 +19,7 @@ fun Experience.toUiState() = ExperienceUiState(
     } else {
         colorDarkerGreen
     },
+    headerContentColor = if (professional) Color.Black else Color.Unspecified,
     headerElevation = if (professional) {
         6.dp
     } else {

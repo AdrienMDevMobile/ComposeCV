@@ -13,6 +13,7 @@ data class ExperienceUiState(
     val dateEnd: Date?,
     val expDuration: Difference,
     val headerColor: Color,
+    val headerContentColor: Color,
     val headerElevation: Dp,
     val informations: List<String>
 )
