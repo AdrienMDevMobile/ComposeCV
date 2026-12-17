@@ -7,7 +7,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ProgressIndicatorDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -17,29 +16,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import com.adrienmandroid.composecv.core.ui.theme.colorSkillHigh
 import com.adrienmandroid.composecv.core.ui.theme.colorSkillLow
 import com.adrienmandroid.composecv.core.ui.theme.colorSkillMedium
+import com.adrienmandroid.composecv.feature.skills.ui.R
 
 @Composable
 fun SkillBar(
+    skillName: String,
     percentageString: String,
     targetValue: Float,
     targetValueColor: Color
 ) {
+    val description = stringResource(R.string.skill_bar_description, percentageString, skillName)
     Box(
         modifier = Modifier
             .semantics(mergeDescendants = true) {
             }
             .clearAndSetSemantics {
-                text = AnnotatedString(percentageString)
+                contentDescription = description
             }
     ) {
         SkillLinearProgressIndicator(targetValue, targetValueColor)
@@ -58,46 +61,46 @@ private fun SkillLinearProgressIndicator(
         animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec
     ).value
 
-        SegmentedProgressIndicator(
-            progress = animatedProgress,
-            color = targetValueColor,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp)),
-            progressHeight = 20.dp
-        )
+    SegmentedProgressIndicator(
+        progress = animatedProgress,
+        color = targetValueColor,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp)),
+        progressHeight = 20.dp
+    )
 
-        LaunchedEffect(key1 = Unit, block = {
-            while (progress < targetValue) {
-                val addition = progress + targetValue / 10
-                progress = if (addition > 1f) {
-                    1f
-                } else {
-                    addition
-                }
+    LaunchedEffect(key1 = Unit, block = {
+        while (progress < targetValue) {
+            val addition = progress + targetValue / 10
+            progress = if (addition > 1f) {
+                1f
+            } else {
+                addition
             }
-        })
+        }
+    })
 }
 
 @Composable
 @PreviewLightDark
 @PreviewFontScale200
 fun PreviewSkillBarHigh() {
-    SkillBar("100%", 1f, colorSkillHigh)
+    SkillBar("Kotlin", "100%", 1f, colorSkillHigh)
 }
 
 @Composable
 @PreviewLightDark
 @PreviewFontScale200
 fun PreviewSkillBarMid() {
-    SkillBar("70%", 0.7f, colorSkillMedium)
+    SkillBar("Kotlin", "70%", 0.7f, colorSkillMedium)
 }
 
 @Composable
 @PreviewLightDark
 @PreviewFontScale200
 fun PreviewSkillBarLow() {
-    SkillBar("10%", 0.1f, colorSkillLow)
+    SkillBar("Kotlin", "10%", 0.1f, colorSkillLow)
 }
 
 @Composable

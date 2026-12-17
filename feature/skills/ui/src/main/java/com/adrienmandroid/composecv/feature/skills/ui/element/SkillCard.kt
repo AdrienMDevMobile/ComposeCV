@@ -62,6 +62,7 @@ fun SkillCard(skill: SkillUiState) {
             when (skill) {
                 is SkillUiState.PercentageSkillUiState -> {
                     SkillBar(
+                        skillName = skill.name,
                         percentageString = skill.percentString,
                         targetValue = skill.targetValue,
                         targetValueColor = skill.targetValueColor
@@ -102,7 +103,7 @@ fun SkillCard(skill: SkillUiState) {
                         else -> true
                     }
                 }) {
-                ShowMore(isVisible = isTextVisible)
+                ShowMore(isVisible = isTextVisible, skillName = skill.name)
             }
 
         }
@@ -110,13 +111,13 @@ fun SkillCard(skill: SkillUiState) {
 }
 
 @Composable
-fun ShowMore(isVisible: LiveData<Boolean>) {
+fun ShowMore(isVisible: LiveData<Boolean>, skillName: String) {
     val visible by isVisible.observeAsState(false)
 
     if (!visible) {
         Image(
             painter = painterResource(id = R.drawable.ic_skill_arrow_down),
-            contentDescription = stringResource(R.string.button_show_more_description),
+            contentDescription = stringResource(R.string.button_show_more_description, skillName),
             modifier = Modifier
                 .size(20.dp)
                 .testTag(showMoreTestTag)
@@ -124,7 +125,7 @@ fun ShowMore(isVisible: LiveData<Boolean>) {
     } else {
         Image(
             painter = painterResource(id = R.drawable.ic_skill_arrow_up),
-            contentDescription = stringResource(R.string.button_show_less_description),
+            contentDescription = stringResource(R.string.button_show_less_description, skillName),
             modifier = Modifier
                 .size(20.dp)
                 .testTag(showMoreTestTag)

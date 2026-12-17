@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_show_more_description">Etendre</string>
-    <string name="button_show_less_description">Réduire</string>
+    <string name="button_show_more_description">En savoir plus sur %1$s</string>
+    <string name="button_show_less_description">Réduire %1$s</string>
+    <string name="skill_bar_description">%1$s pour la compétence %2$s</string>
 </resources>
