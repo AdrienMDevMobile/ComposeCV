@@ -19,6 +19,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import com.adrienmandroid.composecv.core.ui.PreviewFontScale200
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
@@ -26,6 +27,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -40,7 +43,11 @@ import com.adrienmandroid.composecv.feature.skills.ui.state.SkillUiState
 @Composable
 fun SkillCard(skill: SkillUiState) {
 
-    val isTextVisible = MutableLiveData(false)
+    val isTextVisible = remember { MutableLiveData(false) }
+    val textVisible by isTextVisible.observeAsState(false)
+    val buttonState = stringResource(
+        if (textVisible) R.string.button_state_expanded else R.string.button_state_collapsed
+    )
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -94,7 +101,8 @@ fun SkillCard(skill: SkillUiState) {
             Button(
                 modifier = Modifier
                     .size(40.dp, 20.dp)
-                    .align(CenterHorizontally),
+                    .align(CenterHorizontally)
+                    .semantics { stateDescription = buttonState },
                 contentPadding = PaddingValues(0.dp),
                 colors = buttonColors(backgroundColor = MaterialTheme.colors.primaryVariant),
                 onClick = {
