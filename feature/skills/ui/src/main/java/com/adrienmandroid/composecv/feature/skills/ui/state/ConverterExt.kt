@@ -4,6 +4,7 @@ import com.adrienmandroid.composecv.core.ui.theme.colorSkillHigh
 import com.adrienmandroid.composecv.core.ui.theme.colorSkillLow
 import com.adrienmandroid.composecv.core.ui.theme.colorSkillMedium
 import com.adrienmandroid.composecv.feature.skills.domain.model.Skill
+import java.text.NumberFormat
 
 fun Skill.toUiState() = when(this){
     is Skill.PercentageSkill -> SkillUiState.PercentageSkillUiState(
@@ -20,7 +21,8 @@ fun Skill.toUiState() = when(this){
     )
 }
 
-private fun Float.toPercentString() = (this * 100).toInt().toString() + "%"
+// Locale-aware: "70 %" in French, "70%" in English
+private fun Float.toPercentString(): String = NumberFormat.getPercentInstance().format(this)
 
 fun Float.getSkillColor() = when {
     this >= 0.8f -> colorSkillHigh
