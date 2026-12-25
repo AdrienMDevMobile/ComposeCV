@@ -9,6 +9,7 @@ import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -43,12 +44,14 @@ fun RowScope.BottomBarItemDesign(
                         element.imageUnSelected
                     },
                 ),
-                contentDescription = stringResource(element.name),
+                // the visible label below already names the tab for TalkBack
+                contentDescription = null,
                 modifier = Modifier
                     .size(30.dp)
                     .defaultMinSize(30.dp)
             )
         },
+        label = { Text(text = stringResource(element.name)) },
         selected = isSelected,
         onClick = { navController.navigate(element.route) }
     )
